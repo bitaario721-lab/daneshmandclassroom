@@ -50,6 +50,25 @@ function addImage(event) {
   img.src = URL.createObjectURL(file);
 }
 </script>
+<script>
+const studentName = localStorage.getItem("studentName");
 
+if (!studentName) {
+  const fullName = prompt("دانش‌آموز عزیز، نام و نام خانوادگی خود را وارد کن:");
+
+  if (fullName && fullName.trim()) {
+    localStorage.setItem("studentName", fullName.trim());
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      <div style="background:#dff5ed;padding:12px;text-align:center;font-size:18px;">
+        خوش آمدی ${fullName.trim()} 🌟
+      </div>
+    );
+  } else {
+    alert("برای ورود باید نام و نام خانوادگی را وارد کنی.");
+    location.reload();
+  }
+}
+</script>
 </body>
 </html>
