@@ -76,12 +76,27 @@ footer {
   <div class="emoji">👨🏻‍🎓</div>  
   <h2>ورود دانش‌آموز</h2>  
   <p>پیوستن به کلاس مجازی و یادگیری</p>  
-  <button>ورود دانش‌آموز</button>  
+  <button onclick="studentLogin()">ورود دانش‌آموز</button> 
 </div>
 
   </div>  
 </main>  <footer>  
  طراح سایت :بیتا مشتری خواه | دبستان پسرانه دانشمند  
-</footer>  
+</footer>
+  <script>
+function studentLogin() {
+    let firstName = prompt("پسر گلم، نام خودت را وارد کن:");
+    if (!firstName || !firstName.trim()) return;
+
+    let lastName = prompt("حالا نام خانوادگی خودت را وارد کن:");
+    if (!lastName || !lastName.trim()) return;
+
+    let fullName = firstName.trim() + " " + lastName.trim();
+
+    localStorage.setItem("studentName", fullName);
+
+    window.location.href = "Classroom.html";
+}
+</script>
 </body>  
 </html>
